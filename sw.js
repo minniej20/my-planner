@@ -1,5 +1,5 @@
 // Use the newest files when online, and the saved copy when offline
-const files = ["./", "index.html", "theme.css", "script.js", "effects.js", "dashboard.js", "manifest.json", "icon-192.png"];
+const files = ["./", "index.html", "theme.css", "script.js", "effects.js", "dashboard.js", "envelope.js", "manifest.json", "icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open("planner").then((cache) => cache.addAll(files)));
