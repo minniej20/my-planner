@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#3f7fa8">
+  <title>My Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="banner"></div>
+<div class="layout">
+  <aside>
+    <div class="wave">🌊</div>
+    <section class="card">
+      <h2>directory ‧₊˚</h2>
+      <a href="#tasks">💧 tasks</a>
+      <a href="#schedule">🦋 class schedule</a>
+      <a href="#calendar">🐚 calendar</a>
+      <a href="#focus">🐳 pomodoro</a>
+    </section>
+    <section class="card" id="passed"></section>
+    <p class="hearts">♡♡♡♡</p>
+  </aside>
+
+  <main>
+    <header>
+      <p id="greeting"></p>
+      <form id="nameForm" hidden>
+        <input id="nameInput" maxlength="30" placeholder="What's your name?" aria-label="Your name" required>
+        <button type="submit">Save name</button>
+      </form>
+      <button id="changeName" type="button" hidden>change name</button>
+      <h1>my study planner</h1>
+    </header>
+    <button id="notifyButton" type="button">Turn on notifications</button>
+    <section id="reminder" class="card" role="status" hidden></section>
+    <section id="countdowns" aria-label="Upcoming exams and assignments"></section>
+
+    <section class="card" id="tasks">
+      <h2><span id="dayTitle">Today</span> 🫧</h2>
+      <p id="dateText"></p>
+      <nav id="week" aria-label="Choose a day"></nav>
+      <form id="taskForm">
+        <input id="taskInput" placeholder="add your work ♡" aria-label="Task" required>
+        <input id="dateInput" type="date" aria-label="Date" required>
+        <input id="timeInput" type="time" aria-label="Time">
+        <select id="typeInput" aria-label="Type"><option>Study</option><option>Assignment</option><option>Exam</option><option>Personal</option></select>
+        <button id="addButton" type="submit">Add task</button>
+      </form>
+      <p id="progressText" aria-live="polite"></p>
+      <div id="progressBar" class="ring" aria-hidden="true"><span id="percentText">0%</span></div>
+      <ul id="taskList"></ul>
+    </section>
+
+    <section class="card" id="schedule">
+      <h2>class schedule ｡°★</h2>
+      <div id="timetable"></div>
+    </section>
+  </main>
+
+  <div class="side">
+    <section class="card" id="calendar">
+      <div id="badge"></div>
+      <div class="month-head">
+        <button id="prevMonth" type="button" aria-label="Previous month">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" type="button" aria-label="Next month">›</button>
+      </div>
+      <div id="month"></div>
+    </section>
+    <section class="card" id="focus">
+      <h2>pomodoro 🐳</h2>
+      <p id="modeText" style="text-align:center">Focus 1 of 4</p>
+      <div id="timerRing" class="ring"><p id="timerText">25:00</p></div>
+      <div class="row"><button id="startPause" type="button">Start</button><button id="resetTimer" type="button">Reset</button><button id="skipTimer" type="button">Skip</button></div>
+      <p id="timerMessage" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+<script src="script.js"></script>
+<script src="effects.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

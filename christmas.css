@@ -1,0 +1,26 @@
+/* Christmas theme. Remove its two lines in index.html after the holidays. */
+body { background: linear-gradient(180deg, #b9d6ff, var(--page) 480px) no-repeat, var(--page); }
+header { background: linear-gradient(135deg, #a8132f, #d6314c); border-bottom: 10px solid #13795b; box-shadow: 0 12px 28px #a8132f55; animation: drop .7s ease-out; }
+#greeting::before { content: "🎄 "; }
+#greeting::after { content: " ⛄"; display: inline-block; animation: wiggle 1.6s ease-in-out infinite; }
+#greeting { animation: drop 1s ease-out; }
+#addButton { background: #13795b; }
+#addButton::before { content: "🎁 "; }
+h2::before { content: "❄️ "; }
+
+/* Jingling reminder */
+#reminder { animation: slide .6s ease-out; background: #fff; border: 3px dashed #c22650; }
+#reminder::before { content: "🔔"; display: block; font-size: 2rem; text-align: center; transform-origin: top; animation: wiggle .8s ease-in-out 6; }
+
+li.done span::after { content: " ⭐"; }
+
+.snow { position: fixed; top: -30px; color: #fff; text-shadow: 0 0 4px #1d5fd6; pointer-events: none; animation: fall linear infinite; z-index: 5; }
+.santa { position: fixed; top: 12px; left: 0; font-size: 2.5rem; pointer-events: none; z-index: 6; animation: fly 5s linear forwards; }
+
+@keyframes fall { to { transform: translate(40px, 110vh) rotate(360deg); } }
+@keyframes fly { from { transform: translateX(100vw); } 50% { transform: translate(45vw, 24px); } to { transform: translateX(-150px); } }
+@keyframes wiggle { 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+@keyframes drop { from { transform: translateY(-30px); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-40px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .snow, .santa { display: none; } }
